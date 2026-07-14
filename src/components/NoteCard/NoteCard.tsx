@@ -1,29 +1,26 @@
 import { useState } from "react";
-import axios from "axios";
+ interface Card {
+  id: Date;
+  content: string;
+ }
 
 interface NoteCardProps {
-  note: { id: number; content: string };
-  onNoteDeleted: () => void;
+  note: Card;
+  onNoteDeleted: (id: Date) => void;
 }
 
 export default function NoteCard({ note, onNoteDeleted }: NoteCardProps) {
   const [isDeleted, setIsDeleted] = useState(false);
-  const handleDelete = async () => {
+  const handleNoteDeleted = (e) => {
+    e.preventDefault();
     setIsDeleted(true);
-    try {
-      await axios.delete(`http://localhost:7070/notes/${note.id}`);
-      onNoteDeleted();
-    } catch (error) {
-      alert("Не удалось удалить заметку");
-      setIsDeleted(false);
-    }
-  };
-
+onNoteDeleted(note.id)
+  } 
   return (
     <div className="note-card">
       <p>{note.content}</p>
       <button
-        onClick={handleDelete}
+        onClick={handleNoteDeleted}
         disabled={isDeleted}
         className="delete-btn"
       >

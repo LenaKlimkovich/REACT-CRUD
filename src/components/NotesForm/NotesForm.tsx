@@ -1,30 +1,19 @@
-import axios from "axios";
 import { useState } from "react";
 
 interface NotesFormProps {
-  notes: { id: number; content: string }[];
-  onNoteAdded: () => void;
+  onNoteAdded: (value:string) => void;
 }
 
-export default function NotesForm({ notes, onNoteAdded }: NotesFormProps) {
+export default function NotesForm({onNoteAdded }: NotesFormProps) {
   const [value, setValue] = useState("");
 
-  const addedNewNote = async () => {
-    const nextId = notes.length > 0 ? notes[notes.length - 1].id + 1 : 1;
+  const addedNewNote = (e) => {
+    e.preventDefault();
     if (!value.trim()) return;
-    try {
-      const response = await axios.post("http://localhost:7070/notes/", {
-        id: nextId,
-        content: value,
-      });
-
-      console.log("Данные успешно отправлены:", response.data);
-      setValue("");
-      onNoteAdded();
-    } catch (error) {
-      console.error("Ошибка при отправке запроса:", error);
-    }
+    onNoteAdded(value);
+    setValue("");
   };
+
 
 return (
   <div className="notes-form">
