@@ -21,32 +21,33 @@ export default function App() {
     } finally {
       setLoading(false);
     }
-  }, []); 
+  }, []);
 
   useEffect(() => {
-          // eslint-disable-next-line react-hooks/set-state-in-effect      
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     requestedNotes();
   }, [requestedNotes]);
 
   const handleNoteAdded = async (text) => {
     try {
-   const response = await axios.post("http://localhost:7070/notes", { content: text });
-   const newNote = response.data?.id 
-      ? response.data 
-      : { id: Date.now(), content: text }; 
-    
-    setNotes(prev => [...prev, newNote]);
+      const response = await axios.post("http://localhost:7070/notes", {
+        content: text,
+      });
+      const newNote = response.data?.id
+        ? response.data
+        : { id: Date.now(), content: text };
+
+      setNotes((prev) => [...prev, newNote]);
     } catch (err) {
       setError("Не удалось добавить заметку: " + err.message);
     }
   };
 
-  // Удаление заметки
   const handleNoteDeleted = async (id) => {
     try {
       await axios.delete(`http://localhost:7070/notes/${id}`);
-      setNotes(prev => prev.filter(note => note.id !== id));
-      requestedNotes()
+      setNotes((prev) => prev.filter((note) => note.id !== id));
+      requestedNotes();
     } catch (err) {
       setError("Не удалось удалить заметку: " + err.message);
     }
@@ -62,15 +63,15 @@ export default function App() {
           className="refresh-btn"
           aria-label="Обновить заметки"
         >
-          <svg 
+          <svg
             className="refresh-btn-svg"
-            xmlns="http://w3.org" // Исправлена опечатка в xmlns
-            viewBox="0 0 24 24" 
-            fill="none" 
-            stroke="currentColor" 
-            strokeWidth="2" 
-            strokeLinecap="round" 
-            strokeLinejoin="round" 
+            xmlns="http://w3.org" 
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           >
             <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
             <path d="M21 3v5h-5" />

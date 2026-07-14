@@ -1,10 +1,10 @@
 .container {
   width: 100vw;
-  
 }
-  h1, h2{
-    font-weight: 300;
-  }
+h1,
+h2 {
+  font-weight: 300;
+}
 .header {
   height: 30px;
   display: flex;
@@ -13,10 +13,10 @@
   text-align: left;
   margin-bottom: 20px;
 }
- .refresh-btn {
+.refresh-btn {
   width: 30px;
   height: 100%;
-background: none;
+  background: none;
   border: 1px solid black;
   cursor: pointer;
   padding: 5px;
@@ -25,14 +25,14 @@ background: none;
   justify-content: center;
   border-radius: 50%;
   margin-left: 15px;
- }
+}
 
 .refresh-btn-svg {
   width: 14px;
   height: 14px;
-  color: #28a745; 
-  transform: rotate(130deg); 
- }
+  color: #28a745;
+  transform: rotate(130deg);
+}
 
 .note-card {
   position: relative;
@@ -49,7 +49,7 @@ background: none;
   position: absolute;
   right: -15px;
   top: -15px;
-  color:red;
+  color: red;
   border-radius: 50%;
   border: 1px solid black;
   background-color: #fff;
@@ -84,9 +84,9 @@ background: none;
   width: 100%;
   height: 100%;
   padding: 10px;
-  padding-bottom: 35px; 
+  padding-bottom: 35px;
   box-sizing: border-box;
-  border: 1px solid black
+  border: 1px solid black;
 }
 
 .add-btn {
@@ -95,7 +95,7 @@ background: none;
   align-items: center;
   position: absolute;
   right: 10px;
-  bottom: 10px; 
+  bottom: 10px;
   width: 35px;
   height: 35px;
   background-color: white;
@@ -103,4 +103,3 @@ background: none;
   border-radius: 50%;
   color: black;
 }
-

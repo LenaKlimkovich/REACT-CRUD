@@ -1,8 +1,8 @@
 import { useState } from "react";
- interface Card {
+interface Card {
   id: Date;
   content: string;
- }
+}
 
 interface NoteCardProps {
   note: Card;
@@ -11,11 +11,11 @@ interface NoteCardProps {
 
 export default function NoteCard({ note, onNoteDeleted }: NoteCardProps) {
   const [isDeleted, setIsDeleted] = useState(false);
-  const handleNoteDeleted = (e) => {
+  const handleNoteDeleted = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     setIsDeleted(true);
-onNoteDeleted(note.id)
-  } 
+    onNoteDeleted(note.id);
+  };
   return (
     <div className="note-card">
       <p>{note.content}</p>
